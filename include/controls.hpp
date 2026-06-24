@@ -4,7 +4,8 @@
 extern pros::Controller controller;
 
 extern void driveControls();
-extern void pneumaticControls();
+extern void liftControls();
+extern void clawControls();
 extern void intakeControls();
 
 extern int leftY, rightX;

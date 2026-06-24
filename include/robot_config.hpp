@@ -6,12 +6,9 @@
 using namespace pros;
 using namespace lemlib;
 
-// MOTOR GROUPS
-extern MotorGroup lift_motors;
+// DRIVETRAIN + CHASSIS
 extern MotorGroup left_motors;
 extern MotorGroup right_motors;
-
-// DRIVETRAIN + CHASSIS
 extern Drivetrain drivetrain;
 extern OdomSensors sensors;
 extern ControllerSettings lateral_controller;
@@ -27,6 +24,25 @@ extern Rotation vertical_tracking_sensor;
 extern TrackingWheel horizontal_tracking_wheel;
 extern TrackingWheel vertical_tracking_wheel;
 
-// PNEUMATICS
-extern adi::DigitalOut horizontal_flip;
+// LIFT
+extern MotorGroup lift;
+extern void lift_move(double degrees);
+
+// CLAW
+extern adi::DigitalOut claw;
+extern adi::DigitalOut rotate;
 extern adi::DigitalOut vertical_flip;
+
+extern void openClaw();
+extern void closeClaw();
+extern void rotateClaw();
+extern void flipVertical();
+
+extern bool claw_open;
+extern bool claw_flipped;
+extern bool claw_up;
+
+// INTAKE
+extern Motor intake1;
+extern void intake_move(bool intake);
+extern void intake_stop();

@@ -1,13 +1,12 @@
-#include "lemlib/api.hpp"
+#include "lemlib/api.hpp" // IWYU pragma: keep
 #include "robot_config.hpp"
-#include "pros/motors.h"
+#include "pros/motors.h" // IWYU pragma: keep
 using namespace pros;
 using namespace lemlib;
 
-
 // -- DRIVETRAIN -- //
-MotorGroup left_motors({1, 2, 3}, MotorGearset::blue);
-MotorGroup right_motors({4, 5, 6}, MotorGearset::blue);
+MotorGroup left_motors({10, 9, -8}, MotorGearset::blue);
+MotorGroup right_motors({-7, -6, 5}, MotorGearset::blue);
 
 Drivetrain drivetrain(&left_motors,
                     &right_motors,
@@ -21,7 +20,7 @@ Drivetrain drivetrain(&left_motors,
 
 Imu imu(20);
 
-Rotation vertical_tracking_sensor(9);
+Rotation vertical_tracking_sensor(-15);
 
 TrackingWheel vertical_tracking_wheel(&vertical_tracking_sensor,
                                         2, 
@@ -58,13 +57,89 @@ ControllerSettings angular_controller(2, // proportional gain (kP)
                                               0 // maximum acceleration (slew)
 );
 
-Chassis chassis(drivetrain, 
-                lateral_controller, 
-                angular_controller, 
-                sensors);
+// input curve for throttle input during driver control
+ExpoDriveCurve throttle_curve(3, // joystick deadband out of 127
+                                     10, // minimum output where drivetrain will move out of 127
+                                     1.019 // expo curve gain
+);
+
+// input curve for steer input during driver control
+ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
+                                  10, // minimum output where drivetrain will move out of 127
+                                  1.019 // expo curve gain
+);
+
+// create the chassis
+Chassis chassis(drivetrain,
+                        lateral_controller,
+                        angular_controller,
+                        sensors,
+                        &throttle_curve, 
+                        &steer_curve
+);
+
+// -- CLAW STATE -- //
+bool claw_open = false;
+bool claw_flipped = false;
+bool claw_up = true;
 
 // -- LIFT -- //
-MotorGroup lift_motors({7, 8}, MotorGearset::red);
+MotorGroup lift({-12, 13}, MotorGearset::red);
 
-adi::DigitalOut horizontal_flip('A', true);
-adi::DigitalOut vertical_flip('B', true);
+const double GEAR_RATIO = 7.0;
+
+void lift_move(double degrees) {
+    // double armDegrees = 600.0;
+    // lift.tare_position();
+    // lift.move_absolute(armDegrees * GEAR_RATIO, 100);
+
+    // auto start = pros::millis();
+    // while (lift.get_position() < (armDegrees * GEAR_RATIO) - 5 && pros::millis() - start < 2000) {
+    //     pros::delay(10);
+    // }
+    // lift.brake();}
+    lift.tare_position();
+    lift.move_absolute(degrees * GEAR_RATIO, 100);
+}
+
+// -- CLAW -- //
+adi::DigitalOut claw('A', false);
+adi::DigitalOut rotate('H', false);
+adi::DigitalOut vertical_flip('E', true);
+
+void openClaw() {
+    claw.set_value(true);
+}
+void closeClaw() {
+    claw.set_value(false);
+}
+
+void rotateClaw() {
+    if (claw_flipped == false) {
+        rotate.set_value(true);
+    } else if (claw_flipped == true) {
+        rotate.set_value(false);
+    }
+}
+
+void flipVertical() {
+    if (claw_up == true) {
+        vertical_flip.set_value(false);
+    } else if (claw_up == false) {
+        vertical_flip.set_value(true);
+    }
+}
+
+// -- INTAKE -- //
+Motor intake1(14, MotorGearset::blue);
+
+void intake_move(bool intake) {
+    if (intake) {
+        intake1.move(127);
+    } else {
+        intake1.move(-127);
+    }
+}
+void intake_stop() {
+    intake1.move(0);
+}

@@ -1,6 +1,10 @@
-#include "main.h"
-#include "lemlib/api.hpp"
-#include "robot_config.hpp" 
+#include "main.h" // IWYU pragma: keep
+#include "lemlib/api.hpp" // IWYU pragma: keep
+#include "pros/motors.h" // IWYU pragma: keep
+#include "robot_config.hpp" // IWYU pragma: keep
+#include "controls.hpp" // IWYU pragma: keep
+#include "autos.hpp" // IWYU pragma: keep
+#include <cstdint>
 using namespace std;
 
 
@@ -12,8 +16,9 @@ using namespace std;
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	pros::lcd::initialize();
-	pros::lcd::set_text(1, "Hello PROS User!");
+	chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
+    lift.set_brake_mode_all(E_MOTOR_BRAKE_HOLD);
+    intake1.set_brake_mode(E_MOTOR_BRAKE_COAST);
 }
 
 /**
@@ -45,7 +50,8 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void autonomous() {
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -61,21 +67,10 @@ void autonomous() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	pros::Controller master(pros::E_CONTROLLER_MASTER);
-	pros::MotorGroup left_mg({1, -2, 3});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
-	pros::MotorGroup right_mg({-4, 5, -6});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-
-
-	while (true) {
-		pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
-		                 (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
-		                 (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
-
-		// Arcade control scheme
-		int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
-		int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
-		left_mg.move(dir - turn);                      // Sets left motor voltage
-		right_mg.move(dir + turn);                     // Sets right motor voltage
-		pros::delay(20);                               // Run for 20 ms then update
-	}
+    while (true) {
+        driveControls();
+        liftControls();
+        clawControls();
+        intakeControls();
+    }
 }
