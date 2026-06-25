@@ -12,7 +12,6 @@ void driveControls() {
         leftY = controller.get_analog(E_CONTROLLER_ANALOG_LEFT_Y);
         rightX = controller.get_analog(E_CONTROLLER_ANALOG_RIGHT_X);
         chassis.arcade(leftY, -rightX);
-        delay(10);
     }
 
 void liftControls() {
@@ -72,3 +71,14 @@ void intakeControls() {
             intake_stop();
         }
     }
+
+void macros() {
+    if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_X)) {
+    openClaw();
+    lift_move(65);
+    // delay(500);
+    flipVertical(false);
+    delay(300);
+    lift_move(35);
+    }
+}

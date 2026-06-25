@@ -18,7 +18,7 @@ Drivetrain drivetrain(&left_motors,
 
 // -- ODOMETRY -- // 
 
-Imu imu(20);
+Imu imu(21);
 
 Rotation vertical_tracking_sensor(-15);
 
@@ -86,47 +86,47 @@ bool claw_up = true;
 // -- LIFT -- //
 MotorGroup lift({-12, 13}, MotorGearset::red);
 
-const double GEAR_RATIO = 7.0;
+const float GEAR_RATIO = 7.0;
 
 void lift_move(double degrees) {
-    // double armDegrees = 600.0;
-    // lift.tare_position();
-    // lift.move_absolute(armDegrees * GEAR_RATIO, 100);
+    float target = degrees * GEAR_RATIO;
 
-    // auto start = pros::millis();
-    // while (lift.get_position() < (armDegrees * GEAR_RATIO) - 5 && pros::millis() - start < 2000) {
-    //     pros::delay(10);
-    // }
-    // lift.brake();}
-    lift.tare_position();
-    lift.move_absolute(degrees * GEAR_RATIO, 100);
+    lift.move_absolute(target, 100);
+
+    auto start = pros::millis();
+    while (fabs(lift.get_position() - target) > 5 && pros::millis() - start < 3000) {
+        pros::delay(10);
+    }
+    lift.brake();
 }
 
 // -- CLAW -- //
 adi::DigitalOut claw('A', false);
 adi::DigitalOut rotate('H', false);
-adi::DigitalOut vertical_flip('E', true);
+adi::DigitalOut vertical_flip('E', false);
 
 void openClaw() {
     claw.set_value(true);
+    claw_open = true;
 }
 void closeClaw() {
     claw.set_value(false);
+    claw_open = false;
 }
 
-void rotateClaw() {
-    if (claw_flipped == false) {
-        rotate.set_value(true);
-    } else if (claw_flipped == true) {
-        rotate.set_value(false);
+void rotateClaw(bool up_down) {
+    if (up_down) {
+        rotate.set_value(up_down);
+    } else {
+        rotate.set_value(!up_down);
     }
 }
 
-void flipVertical() {
-    if (claw_up == true) {
-        vertical_flip.set_value(false);
-    } else if (claw_up == false) {
-        vertical_flip.set_value(true);
+void flipVertical(bool up_down) {
+    if (up_down) {
+        vertical_flip.set_value(up_down);
+    } else {
+        vertical_flip.set_value(!up_down);
     }
 }
 

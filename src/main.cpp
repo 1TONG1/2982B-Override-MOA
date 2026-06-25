@@ -4,7 +4,7 @@
 #include "robot_config.hpp" // IWYU pragma: keep
 #include "controls.hpp" // IWYU pragma: keep
 #include "autos.hpp" // IWYU pragma: keep
-#include <cstdint>
+// #include <cstdint> 
 using namespace std;
 
 
@@ -19,6 +19,21 @@ void initialize() {
 	chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
     lift.set_brake_mode_all(E_MOTOR_BRAKE_HOLD);
     intake1.set_brake_mode(E_MOTOR_BRAKE_COAST);
+    lift.tare_position_all();
+    chassis.setPose(0, 0, 0);
+    lcd::initialize();
+    Task screen_task([&]() {
+		while (true) {
+            // print robot location to the brain screen
+            lcd::print(0, "X: %f", chassis.getPose().x); // x
+            lcd::print(1, "Y: %f", chassis.getPose().y); // y
+            lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+            lcd::print(3, "Vertical: %f", vertical_tracking_sensor.get_position());
+            cout << "(" << chassis.getPose().x << ", " << chassis.getPose().y << "), " << endl;
+            // delay to save resources
+            pros::delay(50);
+        }
+	});
 }
 
 /**
@@ -51,6 +66,7 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+    chassis.moveToPoint(0, 1, 1000);
 }
 
 /**
@@ -72,5 +88,7 @@ void opcontrol() {
         liftControls();
         clawControls();
         intakeControls();
+        macros();
+        delay(10);
     }
 }
