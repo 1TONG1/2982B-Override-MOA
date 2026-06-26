@@ -65,9 +65,6 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    for (int a = 0; a <= 3; a++) {
-    chassis.turnToHeading(90 + 90*a, 3000);
-    }
 }
 
 /**
