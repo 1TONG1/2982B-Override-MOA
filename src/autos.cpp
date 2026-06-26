@@ -1,7 +1,7 @@
 #include "autos.hpp"
-#include "pros/motors.h"
-#include "robot_config.hpp"
-#include "pros/rtos.hpp"
+#include "pros/motors.h" // IWYU pragma: keep
+#include "robot_config.hpp" // IWYU pragma: keep
+#include "pros/rtos.hpp" // IWYU pragma: keep
 
 using namespace pros;
 

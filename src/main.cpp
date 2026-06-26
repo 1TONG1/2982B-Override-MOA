@@ -7,8 +7,6 @@
 // #include <cstdint> 
 using namespace std;
 
-
-
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -16,24 +14,25 @@ using namespace std;
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-	chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
+    lift.tare_position_all();
+    lcd::initialize();
+    chassis.calibrate();
+    chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
     lift.set_brake_mode_all(E_MOTOR_BRAKE_HOLD);
     intake1.set_brake_mode(E_MOTOR_BRAKE_COAST);
-    lift.tare_position_all();
-    chassis.setPose(0, 0, 0);
-    lcd::initialize();
     Task screen_task([&]() {
 		while (true) {
             // print robot location to the brain screen
             lcd::print(0, "X: %f", chassis.getPose().x); // x
             lcd::print(1, "Y: %f", chassis.getPose().y); // y
             lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-            lcd::print(3, "Vertical: %f", vertical_tracking_sensor.get_position());
+            lcd::print(3, "Vertical: %d", vertical_tracking_sensor.get_position());
             cout << "(" << chassis.getPose().x << ", " << chassis.getPose().y << "), " << endl;
             // delay to save resources
             pros::delay(50);
         }
 	});
+    // autonomous();
 }
 
 /**
@@ -66,7 +65,9 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    chassis.moveToPoint(0, 1, 1000);
+    for (int a = 0; a <= 3; a++) {
+    chassis.turnToHeading(90 + 90*a, 3000);
+    }
 }
 
 /**
