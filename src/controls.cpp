@@ -22,7 +22,7 @@ void liftControls() {
         } else {
             lift.move(0);
         }
-    }
+}
 
 void clawControls() {
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_B)) {
@@ -75,10 +75,10 @@ void intakeControls() {
 void macros() {
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_X)) {
     openClaw();
-    lift_move(65);
+    lift_move(65, 1000);
     // delay(500);
-    flipVertical(false);
+    flipVertical(true);
     delay(300);
-    lift_move(35);
+    lift_move(35, 500);
     }
 }

@@ -26,7 +26,11 @@ extern TrackingWheel vertical_tracking_wheel;
 
 // LIFT
 extern MotorGroup lift;
-extern void lift_move(double degrees);
+extern Motor lift1;
+extern Motor lift2;
+extern const float GEAR_RATIO;
+extern void lift_move(double degrees, int timeout);
+extern int lift_pos();
 
 // CLAW
 extern adi::DigitalOut claw;
@@ -35,7 +39,7 @@ extern adi::DigitalOut vertical_flip;
 
 extern void openClaw();
 extern void closeClaw();
-extern void rotateClaw(bool up_down);
+extern void rotateClaw(bool down_up);
 extern void flipVertical(bool up_down);
 
 extern bool claw_open;

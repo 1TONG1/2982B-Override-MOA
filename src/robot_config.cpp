@@ -13,7 +13,7 @@ Drivetrain drivetrain(&right_motors,
                     11,
                     Omniwheel::NEW_275,
                     450,
-                    2
+                    8
 );
 
 // -- ODOMETRY -- // 
@@ -86,18 +86,52 @@ bool claw_up = true;
 // -- LIFT -- //
 MotorGroup lift({-12, 13}, MotorGearset::red);
 
+Motor lift1(-12, MotorGearset::red);
+Motor lift2(13, MotorGearset::red);
+
 const float GEAR_RATIO = 7.0;
 
-void lift_move(double degrees) {
-    float target = degrees * GEAR_RATIO;
+void lift_move(double degrees, int timeout) {
+    // float target = degrees * GEAR_RATIO;
 
-    lift.move_absolute(target, 100);
+    // lift.move_absolute(target, 100);
 
-    auto start = pros::millis();
-    while (fabs(lift.get_position() - target) > 5 && pros::millis() - start < 3000) {
-        pros::delay(10);
+    // auto start = pros::millis();
+    // while (fabs(lift.get_position() - target) > 5 && pros::millis() - start < 3000) {
+    //     delay(10);
+    // }
+    // lift.brake();
+
+    // double targetPos = 0;
+
+    double startTime = pros::millis();
+    double error = 0;
+    double lastError = 0;
+    double integral = 0;
+    double derivative = 0;
+    double output = 0;
+
+    double kP = 0.5;
+    double kI = 0.01;
+    double kD = 0.3;
+
+    while (pros::millis() - startTime < timeout) {
+        error = degrees - lift_pos();
+        integral += error;
+        derivative = error - lastError;
+        output = kP * error + kI * integral + kD * derivative;
+        lift.move_velocity(output);
+        lastError = error;
+        if (fabs(error) < 3) {
+            break;
+        }
+        delay(10);
     }
     lift.brake();
+}
+
+int lift_pos() {
+    return (lift1.get_position() + lift2.get_position()) / (2 * GEAR_RATIO);
 }
 
 // -- CLAW -- //
@@ -114,20 +148,12 @@ void closeClaw() {
     claw_open = false;
 }
 
-void rotateClaw(bool up_down) {
-    if (up_down) {
-        rotate.set_value(up_down);
-    } else {
-        rotate.set_value(!up_down);
-    }
+void rotateClaw(bool down_up) {
+    rotate.set_value(down_up);
 }
 
-void flipVertical(bool up_down) {
-    if (up_down) {
-        vertical_flip.set_value(up_down);
-    } else {
-        vertical_flip.set_value(!up_down);
-    }
+void flipVertical(bool down_up) {
+    vertical_flip.set_value(down_up);
 }
 
 // -- INTAKE -- //

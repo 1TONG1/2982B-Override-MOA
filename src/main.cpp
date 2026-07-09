@@ -15,10 +15,14 @@ using namespace std;
  */
 void initialize() {
     lift.tare_position_all();
+    lift1.tare_position();
+    lift2.tare_position();
     lcd::initialize();
     chassis.calibrate();
     chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
     lift.set_brake_mode_all(E_MOTOR_BRAKE_HOLD);
+    lift1.set_brake_mode(E_MOTOR_BRAKE_HOLD);
+    lift2.set_brake_mode(E_MOTOR_BRAKE_HOLD);
     intake1.set_brake_mode(E_MOTOR_BRAKE_COAST);
     Task screen_task([&]() {
 		while (true) {
@@ -26,8 +30,8 @@ void initialize() {
             lcd::print(0, "X: %f", chassis.getPose().x); // x
             lcd::print(1, "Y: %f", chassis.getPose().y); // y
             lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-            lcd::print(3, "Vertical: %d", vertical_tracking_sensor.get_position());
-            cout << "(" << chassis.getPose().x << ", " << chassis.getPose().y << "), " << endl;
+            // cout << "(" << chassis.getPose().x << ", " << chassis.getPose().y << "), " << endl;
+            lcd::print(4, "Lift: %d", lift_pos()); // lift position
             // delay to save resources
             pros::delay(50);
         }
@@ -65,6 +69,18 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
+    lift_move(100, 10000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.setPose(0, 0, 135); // FOR SAWP
+    // rotateClaw(false);
+    // flipVertical(false);
+    // sawp();
+
+    // bottomQuadrant();
+    // rightQuadrant();
+    // allianceGoals();
+    // midRush();
+    // skills();
 }
 
 /**
