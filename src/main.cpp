@@ -1,10 +1,9 @@
-#include "main.h" // IWYU pragma: keep
+#include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
-#include "pros/motors.h" // IWYU pragma: keep
-#include "robot_config.hpp" // IWYU pragma: keep
-#include "controls.hpp" // IWYU pragma: keep
-#include "autos.hpp" // IWYU pragma: keep
-// #include <cstdint> 
+#include "pros/motors.h"
+#include "robot_config.hpp"
+#include "controls.hpp"
+#include "autos.hpp"
 using namespace std;
 
 /**
@@ -36,9 +35,7 @@ void initialize() {
             pros::delay(50);
         }
 	});
-    // autonomous();
-}
-
+} 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
  * the VEX Competition Switch, following either autonomous or opcontrol. When
@@ -69,13 +66,11 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    lift_move(100, 10000);
-    // chassis.setPose(0, 0, 0);
-    // chassis.setPose(0, 0, 135); // FOR SAWP
-    // rotateClaw(false);
-    // flipVertical(false);
-    // sawp();
-
+    chassis.setPose(0, 0, 0);
+    chassis.setPose(0, 0, 135); // FOR SAWP
+    rotateClaw(false);
+    flipVertical(false);
+    sawp();
     // bottomQuadrant();
     // rightQuadrant();
     // allianceGoals();

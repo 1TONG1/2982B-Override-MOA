@@ -38,38 +38,57 @@ void sawp() {
 
 chassis.setPose(0, 0, 135);
 // ALLIANCE GOAL
-    lift_move(15, 250);
-    chassis.moveToPoint(-6.8, 6.8, 750, {.forwards = false, .maxSpeed = 80}, false); // 7.6
+    lift_move(5); // 15
+    chassis.moveToPoint(-7.5, 7.5, 750, {.forwards = false, .maxSpeed = 80}, false); // 6.7
     openClaw();
     delay(400);
     chassis.moveToPoint(-3.5, 3.5, 500);
     chassis.turnToPoint(-7, 0, 500, {.forwards = false}); // -7
     chassis.moveToPoint(-7, 0, 750, {.forwards = false, .maxSpeed = 80});
-    lift_move(0, 250);
-    chassis.swingToHeading(5, DriveSide::RIGHT, 1000, {}, false); // 10, 850
+    lift_move(-5);
+    chassis.swingToHeading(5, DriveSide::RIGHT, 900, {}, false); // 10, 850
     closeClaw();
     chassis.swingToHeading(135, DriveSide::RIGHT, 750, {});
-    lift_move(120, 100);
+    lift_move(120);
     chassis.moveToPoint(-7, 7, 750, {.forwards = false, .maxSpeed = 40}, false);
-    delay(100);
-    lift_move(100, 500);
-    // delay(200);
+    // delay(100);
+    lift_move(100);
+    // delay(200)
     openClaw();
     chassis.moveToPoint(2, -2, 750);
-    lift_move(10, 750);
-    chassis.turnToPoint(-20, -3, 500, {.forwards = false});
-    chassis.moveToPoint(-20, -3, 750, {.forwards = false});
-    chassis.turnToPoint(-29.5, 5, 500, {.forwards = false});
-    chassis.moveToPoint(-29.5, 5, 600, {.forwards = false, .maxSpeed = 60});
-    delay(500);
+    lift_move(10);
+    chassis.turnToPoint(-24, -2, 500, {.forwards = false});
+    chassis.moveToPoint(-24, -2, 1000, {.forwards = false}, false); // 750
+    chassis.turnToHeading(95, 250, {}, false);
+    back_reset(0, 0);
+    right_reset(0, 0);
+    chassis.turnToPoint(-42, -52, 500, {.forwards = false});
+    chassis.moveToPoint(-42, -52, 850, {.forwards = false, .maxSpeed = 40});
+    delay(350);
     closeClaw();
-    lift_move(15, 250);
-    chassis.turnToPoint(-16, 7, 750, {.forwards = false});
-    chassis.moveToPoint(-16, 7, 1000, {.forwards = false, .maxSpeed = 60});
-    lift_move(200, 1500);
-    lift_move(160, 500);
-    // delay(400);
+    lift_move(15);
+    chassis.turnToPoint(-28, -47, 750, {.forwards = false});
+    lift_move(210);
+    chassis.moveToPoint(-28, -47, 750, {.forwards = false, .maxSpeed = 60}, false);
+    lift_move(160);
     openClaw();
+    // chassis.turnToPoint(-30, 4, 500, {.forwards = false});
+    // chassis.moveToPoint(-30, 4, 850, {.forwards = false, .maxSpeed = 40});
+    // delay(450);
+    // closeClaw();
+    // lift_move(15);
+    // chassis.turnToPoint(-16, 9, 750, {.forwards = false});
+    // lift_move(210);
+    // chassis.moveToPoint(-16, 9, 750, {.forwards = false, .maxSpeed = 60}, false);
+    // lift_move(160);
+    // // delay(400);
+    // openClaw();
+    chassis.moveToPoint(-42, -52, 500);
+    lift_move(10);
+    chassis.turnToPoint(-42, -30, 500, {.forwards = false});
+    chassis.moveToPoint(-42, -30, 1000, {.forwards = false});
+    delay(850);
+    closeClaw();
 }
 
 void bottomQuadrant();

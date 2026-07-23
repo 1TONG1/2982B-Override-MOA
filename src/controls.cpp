@@ -1,4 +1,3 @@
-#pragma once
 #include "robot_config.hpp" 
 #include "controls.hpp"
 using namespace pros;
@@ -75,10 +74,10 @@ void intakeControls() {
 void macros() {
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_X)) {
     openClaw();
-    lift_move(65, 1000);
+    lift_move(65);
     // delay(500);
     flipVertical(true);
     delay(300);
-    lift_move(35, 500);
+    lift_move(35);
     }
 }
