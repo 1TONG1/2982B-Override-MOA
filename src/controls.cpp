@@ -17,7 +17,7 @@ void liftControls() {
         if (controller.get_digital(E_CONTROLLER_DIGITAL_R1)) {
             lift.move(127);
         } else if (controller.get_digital(E_CONTROLLER_DIGITAL_R2)) {
-            lift.move(-45);
+            lift.move(-80);
         } else {
             lift.move(0);
         }
@@ -74,10 +74,16 @@ void intakeControls() {
 void macros() {
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_X)) {
     openClaw();
-    lift_move(65);
+    lift_move(75);
     // delay(500);
     flipVertical(true);
-    delay(300);
-    lift_move(35);
+    delay(500);
+    lift_move(45);
+    }
+    
+    if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)) {
+        openClaw();
+        flipVertical(false);
+        lift_move(0);
     }
 }

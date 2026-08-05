@@ -1,8 +1,8 @@
 #pragma once
 
 void sawp();
-void bottomQuadrant();
-void rightQuadrant();
-void allianceGoals();
-void midRush();
+void threePinBottom();
+void threePinRight();
+void fivePinBottom();
+void fivePinRight();
 void skills();

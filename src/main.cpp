@@ -30,11 +30,13 @@ void initialize() {
             lcd::print(1, "Y: %f", chassis.getPose().y); // y
             lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
             // cout << "(" << chassis.getPose().x << ", " << chassis.getPose().y << "), " << endl;
-            lcd::print(4, "Lift: %d", lift_pos()); // lift position
+            lcd::print(3, "Lift deg: %.1f", lift_pos() / GEAR_RATIO);
+            // lcd::print(4, "L1: %.0f  L2: %.0f", lift1.get_position(), lift2.get_position());
             // delay to save resources
             pros::delay(50);
         }
 	});
+    // autonomous();
 } 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -67,14 +69,13 @@ void competition_initialize() {}
  */
 void autonomous() {
     chassis.setPose(0, 0, 0);
-    chassis.setPose(0, 0, 135); // FOR SAWP
     rotateClaw(false);
     flipVertical(false);
-    sawp();
-    // bottomQuadrant();
-    // rightQuadrant();
-    // allianceGoals();
-    // midRush();
+    // sawp();
+    threePinBottom();
+    // threePinRight();
+    // fivePinBottom();
+    // fivePinRight();
     // skills();
 }
 

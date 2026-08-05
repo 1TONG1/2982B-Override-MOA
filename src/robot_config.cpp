@@ -51,7 +51,7 @@ ControllerSettings lateral_controller(10, // proportional gain (kP)
                                               500, // large error range timeout, in milliseconds
                                               20 // maximum acceleration (slew)
 );
-// 4.3, 36
+
 // angular PID controller
 ControllerSettings angular_controller(2, // proportional gain (kP)
                                               0, // integral gain (kI)
@@ -237,9 +237,6 @@ void generic_reset(Distance& sensor, Sensors oneOfFourSides, double sensor_offse
         return;
     }
 
-    // use the ODOM heading, not raw imu.get_heading() — chassis.setPose() applies
-    // a heading offset (e.g. setPose(0,0,135)) that the raw IMU never sees, so the
-    // raw heading is in the wrong frame and throws the wall angle off by that offset.
     double heading = fmod(chassis.getPose().theta, 360.0);
     if (heading < 0) heading += 360.0;
 
@@ -272,8 +269,6 @@ void generic_reset(Distance& sensor, Sensors oneOfFourSides, double sensor_offse
     }
 
     chassis.setPose(pose.x, pose.y, pose.theta);
-
-
 }
 
 void front_reset(double setup_offset_x, double setup_offset_y) {
@@ -387,31 +382,35 @@ void back_reset(double setup_offset_x, double setup_offset_y) {
 }
 
 void bottom_left_reset() {
-    double back_dist = dist_back.get_distance() / 25.4;
-    double right_dist = dist_right.get_distance() / 25.4;
+    // double back_dist = dist_back.get_distance() / 25.4;
+    // double right_dist = dist_right.get_distance() / 25.4;
 
-    double heading = chassis.getPose().theta;
+    // double heading = chassis.getPose().theta;
 
-    // float abs_x = -(HALF_FIELD - cos(heading - 180) * (back_dist + DIST_BACK_SENSOR_OFFSET));
-    // float abs_y = -(HALF_FIELD - cos(heading - 90) * (right_dist + DIST_RIGHT_SENSOR_OFFSET));
+    // // float abs_x = -(HALF_FIELD - cos(heading - 180) * (back_dist + DIST_BACK_SENSOR_OFFSET));
+    // // float abs_y = -(HALF_FIELD - cos(heading - 90) * (right_dist + DIST_RIGHT_SENSOR_OFFSET));
 
-    float abs_x = -(HALF_FIELD - (cos(heading - 180) * back_dist + DIST_BACK_SENSOR_OFFSET));
-    float abs_y = -(HALF_FIELD - (cos(heading - 90) * right_dist + DIST_RIGHT_SENSOR_OFFSET));
+    // float abs_x = -(HALF_FIELD - (cos(heading - 180) * back_dist + DIST_BACK_SENSOR_OFFSET));
+    // float abs_y = -(HALF_FIELD - (cos(heading - 90) * right_dist + DIST_RIGHT_SENSOR_OFFSET));
     
-    chassis.setPose(abs_x, abs_y, heading);
+    // chassis.setPose(abs_x, abs_y, heading);
+    back_reset(0, 0);
+    right_reset(0, 0);
 }
 
 void bottom_right_reset() {
-    double back_dist = dist_back.get_distance() / 25.4;
-    double left_dist = dist_left.get_distance() / 25.4;
+    // double back_dist = dist_back.get_distance() / 25.4;
+    // double left_dist = dist_left.get_distance() / 25.4;
 
-    // if ((back_dist || left_dist < 0) || (back_dist || left_dist > 40))
-    //     return;
+    // // if ((back_dist || left_dist < 0) || (back_dist || left_dist > 40))
+    // //     return;
 
-    double heading = chassis.getPose().theta;
+    // double heading = chassis.getPose().theta;
 
-    double abs_x = HALF_FIELD - cos(heading) * (left_dist + DIST_LEFT_SENSOR_OFFSET);
-    double abs_y = HALF_FIELD - cos(heading) * (back_dist + DIST_BACK_SENSOR_OFFSET);
+    // double abs_x = HALF_FIELD - cos(heading) * (left_dist + DIST_LEFT_SENSOR_OFFSET);
+    // double abs_y = HALF_FIELD - cos(heading) * (back_dist + DIST_BACK_SENSOR_OFFSET);
 
-    chassis.setPose(abs_x, abs_y, heading);
+    // chassis.setPose(abs_x, abs_y, heading);
+    back_reset(0, 0);
+    left_reset(0, 0);
 }
