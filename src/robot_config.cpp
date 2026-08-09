@@ -171,7 +171,7 @@ float lift_pos() {
 // -- CLAW -- //
 adi::DigitalOut claw('A', false);
 adi::DigitalOut rotate('H', false);
-adi::DigitalOut vertical_flip('E', false);
+adi::DigitalOut vertical_flip('E', true);
 
 void openClaw() {
     claw.set_value(true);

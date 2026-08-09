@@ -39,7 +39,7 @@ extern adi::DigitalOut vertical_flip;
 extern void openClaw();
 extern void closeClaw();
 extern void rotateClaw(bool down_up);
-extern void flipVertical(bool up_down);
+extern void flipVertical(bool down_up);
 
 extern bool claw_open;
 extern bool claw_flipped;

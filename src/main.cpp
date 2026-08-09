@@ -16,6 +16,7 @@ void initialize() {
     lift.tare_position_all();
     lift1.tare_position();
     lift2.tare_position();
+    vertical_flip.set_value(false);
     lcd::initialize();
     chassis.calibrate();
     chassis.setBrakeMode(E_MOTOR_BRAKE_COAST);
@@ -68,15 +69,18 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    chassis.setPose(0, 0, 0);
     rotateClaw(false);
-    flipVertical(false);
+    lift_move(20);
+    vertical_flip.set_value(false);
+    lift_move(-20);
+    lift.tare_position_all();
+    chassis.setPose(0, 0, 0);
     // sawp();
-    threePinBottom();
+    // threePinBottom();
     // threePinRight();
     // fivePinBottom();
     // fivePinRight();
-    // skills();
+    skills();
 }
 
 /**
