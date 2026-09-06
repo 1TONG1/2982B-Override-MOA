@@ -14,7 +14,7 @@ using namespace lemlib;
 
 // -- DRIVETRAIN -- //
 MotorGroup left_motors({10, 9, -8}, MotorGearset::blue);
-MotorGroup right_motors({-7, -6, 5}, MotorGearset::blue);
+MotorGroup right_motors({7, -6, -5}, MotorGearset::blue);
 
 Drivetrain drivetrain(&right_motors,
                     &left_motors,
@@ -41,9 +41,9 @@ OdomSensors sensors(&vertical_tracking_wheel,
 
 // -- PID -- //
 // lateral PID controller
-ControllerSettings lateral_controller(10, // proportional gain (kP)
+ControllerSettings lateral_controller(        6, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              25, // derivative gain (kD)
+                                              4, // derivative gain (kD)
                                               3, // anti windup
                                               1, // small error range, in inches
                                               100, // small error range timeout, in milliseconds
@@ -53,13 +53,13 @@ ControllerSettings lateral_controller(10, // proportional gain (kP)
 );
 
 // angular PID controller
-ControllerSettings angular_controller(2, // proportional gain (kP)
+ControllerSettings angular_controller(2, // proportional gain (kP) // 2, 15
                                               0, // integral gain (kI)
-                                              15, // derivative gain (kD)
+                                              12.04, // derivative gain (kD)
                                               3, // anti windup
-                                              1, // small error range, in degrees
+                                              0.5, // small error range, in degrees
                                               100, // small error range timeout, in milliseconds
-                                              3, // large error range, in degrees
+                                              1.5, // large error range, in degrees
                                               500, // large error range timeout, in milliseconds
                                               0 // maximum acceleration (slew)
 );
@@ -85,8 +85,8 @@ Chassis chassis(drivetrain,
                         &steer_curve
 );
 
-// -- CLAW STATE -- //
-bool claw_open = false;
+// -- CLAW STATES -- //
+bool claw_open = false;  // claw starts closed
 bool claw_flipped = false;
 bool claw_up = true;
 
@@ -231,6 +231,14 @@ static double wrap180(double angle) {
 }
 
 void generic_reset(Distance& sensor, Sensors oneOfFourSides, double sensor_offset, double setup_offset_x, double setup_offset_y) {
+    // We use trig to find the angle from the perpendicular of the distance sensor to the wall and 
+    // the perpendicular of the wall to the distance sensor:
+    // |
+    // |.  /
+    // |. /
+    // |-----------
+    // |
+    // then we can find
     double sensor_dist = sensor.get_distance() / 25.4;
 
     if (sensor_dist <= 0 || sensor_dist > 40) {
@@ -248,13 +256,14 @@ void generic_reset(Distance& sensor, Sensors oneOfFourSides, double sensor_offse
     double wall_dir = fmod(round(sensor_dir / 90.0) * 90.0, 360.0);
     double angle_error = wrap180(sensor_dir - wall_dir);
 
-    // too tilted: the ray may be clipping an adjacent wall or a field element
+    // if the robot is too tilted: the ray may be clipping an adjacent wall or a field element, so don't reset
     if (fabs(angle_error) > 30.0) {
         return;
     }
 
-    // sensor offset lies along the same ray as the reading, so project both
-    double wall_to_center = (sensor_dist + sensor_offset) * cos(angle_error * M_PI / 180.0);
+    // we add the distance offset at an angle because it may not always lie on the same line as the line from the distance sensor perpendicular to the wall
+    double wall_to_center = (sensor_dist + sensor_offset * (cos(angle_error * M_PI/180.0))) * cos(angle_error * M_PI / 180.0); //angle_error * M_PI/180 is to convert the angle to radians
+    
 
     double robot_from_middle = half_field - wall_to_center;
 
@@ -272,6 +281,8 @@ void generic_reset(Distance& sensor, Sensors oneOfFourSides, double sensor_offse
 }
 
 void front_reset(double setup_offset_x, double setup_offset_y) {
+    // Experimental code: 
+    // Was supposed to check which coordinate, x, or y to update, but didn't work out
     // double front_dist = dist_front.get_distance() / 25.4;
 
     // double heading = chassis.getPose().theta;

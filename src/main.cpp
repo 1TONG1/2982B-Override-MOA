@@ -3,7 +3,7 @@
 #include "pros/motors.h"
 #include "robot_config.hpp"
 #include "controls.hpp"
-#include "autos.hpp"
+#include "autos.hpp".
 using namespace std;
 
 /**
@@ -36,6 +36,7 @@ void initialize() {
             // delay to save resources
             pros::delay(50);
         }
+        chassis.turnToHeading(90, 3000);
 	});
     // autonomous();
 } 
@@ -69,18 +70,36 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    rotateClaw(false);
-    lift_move(20);
-    vertical_flip.set_value(false);
-    lift_move(-20);
-    lift.tare_position_all();
+    // rotateClaw(false);
+    // lift_move(20);
+    // vertical_flip.set_value(false);
+    // lift_move(-20);
+    // lift.tare_position_all();
     chassis.setPose(0, 0, 0);
     // sawp();
     // threePinBottom();
     // threePinRight();
     // fivePinBottom();
     // fivePinRight();
-    skills();
+    // skills();
+    chassis.moveToPoint(0, 24, 3000);
+    pros::delay(500);
+    chassis.turnToHeading(90, 3000);
+    pros::delay(500);
+    chassis.moveToPoint(24,24, 3000);
+    pros::delay(500);
+    chassis.turnToHeading(90, 3000);
+    pros::delay(500);
+    chassis.moveToPoint(24,0,3000);
+    pros::delay(500);
+    chassis.turnToHeading(90, 3000);
+    pros::delay(500);
+    chassis.moveToPoint(0,0, 3000);
+
+    
+
+    //select which path to use and uncomment them, and comment all the rest
+    // this is to avoid conflict in the team between the two autonomous robots
 }
 
 /**
@@ -97,7 +116,9 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+    //while code is still running:
     while (true) {
+        // run these functions for all the things the controller needs to control
         driveControls();
         liftControls();
         clawControls();

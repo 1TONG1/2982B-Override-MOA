@@ -1,6 +1,6 @@
 #include "robot_config.hpp" 
 #include "controls.hpp"
-using namespace pros;
+using namespace pros;       //<----- important because we're using stuff from pros and lemlib
 
 Controller controller = Controller(E_CONTROLLER_MASTER);
 
@@ -14,11 +14,19 @@ void driveControls() {
     }
 
 void liftControls() {
+    // moving up:
+    // if we press R1 on controller:
         if (controller.get_digital(E_CONTROLLER_DIGITAL_R1)) {
             lift.move(127);
-        } else if (controller.get_digital(E_CONTROLLER_DIGITAL_R2)) {
+        } 
+    // moving down:
+    // if we press R2:
+        else if (controller.get_digital(E_CONTROLLER_DIGITAL_R2)) {
             lift.move(-80);
-        } else {
+        } 
+    // to make sure the arm doesn't keep moving after we stop pressing the buttons
+    // to conserve battery
+        else {
             lift.move(0);
         }
 }
@@ -32,8 +40,9 @@ void clawControls() {
         //     claw.set_value(false);
         //     claw_open = false;
         // }
-        claw_open = !claw_open;
-        claw.set_value(claw_open);
+        claw_open = !claw_open;   // starts out false, so this makes it opposite and turns it to true
+        claw.set_value(claw_open); // we have two to check whether the claw is open or not
+        // if you run it again, the claw closes
     }
 
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_DOWN)) {
@@ -46,6 +55,7 @@ void clawControls() {
         // }
         claw_flipped = !claw_flipped;
         rotate.set_value(claw_flipped);
+        // same logic as above
     }
 
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_A)) {
@@ -58,6 +68,7 @@ void clawControls() {
         // }
         claw_up = !claw_up;
         vertical_flip.set_value(claw_up);
+        // same logic as above
     }
 }
 
@@ -71,6 +82,8 @@ void intakeControls() {
         }
     }
 
+// multiple actions
+// when you intake and put it into the claw
 void macros() {
     if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_X)) {
     openClaw();
