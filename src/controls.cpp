@@ -22,11 +22,12 @@ void liftControls() {
     // moving down:
     // if we press R2:
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_R2)) {
-            lift.move(-80);
+            lift.move(-70);
         } 
     // to make sure the arm doesn't keep moving after we stop pressing the buttons
     // to conserve battery
         else {
+            lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
             lift.move(0);
         }
 }
@@ -71,7 +72,7 @@ void clawControls() {
         // same logic as above
     }
 }
-
+//no more intake
 void intakeControls() {
         if (controller.get_digital(E_CONTROLLER_DIGITAL_L1)) {
             intake_move(false);

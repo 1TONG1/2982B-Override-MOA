@@ -13,8 +13,8 @@ using namespace pros;
 using namespace lemlib;
 
 // -- DRIVETRAIN -- //
-MotorGroup left_motors({10, 9, -8}, MotorGearset::blue);
-MotorGroup right_motors({7, -6, -5}, MotorGearset::blue);
+MotorGroup left_motors({10, 9, -8}, MotorGearset::blue); /////////////////////
+MotorGroup right_motors({7, -6, -5}, MotorGearset::blue);/////////////////////
 
 Drivetrain drivetrain(&right_motors,
                     &left_motors,
@@ -25,9 +25,9 @@ Drivetrain drivetrain(&right_motors,
 );
 
 // -- ODOMETRY -- // 
-Imu imu(16);
+Imu imu(16); //////////////////////////////////////////////////////////////////
 
-Rotation vertical_tracking_sensor(-15);
+Rotation vertical_tracking_sensor(-15); ///////////////////////////////////////
 
 TrackingWheel vertical_tracking_wheel(&vertical_tracking_sensor,
                                         2, 
@@ -41,9 +41,9 @@ OdomSensors sensors(&vertical_tracking_wheel,
 
 // -- PID -- //
 // lateral PID controller
-ControllerSettings lateral_controller(        6, // proportional gain (kP)
+ControllerSettings lateral_controller(        1.5, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              4, // derivative gain (kD)
+                                              8, // derivative gain (kD)
                                               3, // anti windup
                                               1, // small error range, in inches
                                               100, // small error range timeout, in milliseconds
@@ -55,7 +55,7 @@ ControllerSettings lateral_controller(        6, // proportional gain (kP)
 // angular PID controller
 ControllerSettings angular_controller(2, // proportional gain (kP) // 2, 15
                                               0, // integral gain (kI)
-                                              12.04, // derivative gain (kD)
+                                              15, // derivative gain (kD)
                                               3, // anti windup
                                               0.5, // small error range, in degrees
                                               100, // small error range timeout, in milliseconds
@@ -91,17 +91,17 @@ bool claw_flipped = false;
 bool claw_up = true;
 
 // -- LIFT -- //
-MotorGroup lift({-12, 13}, MotorGearset::red);
+MotorGroup lift({-12, 13}, MotorGearset::red); //////////////////////////////
 
-Motor lift1(-12, MotorGearset::red);
-Motor lift2(13, MotorGearset::red);
+Motor lift1(-12, MotorGearset::red);/////////////////////////////////////////
+Motor lift2(13, MotorGearset::red);//////////////////////////////////////////
 
 const float GEAR_RATIO = 7.0;
 
 void lift_move(double degrees) {
     float target = degrees * GEAR_RATIO;
 
-    lift.move_absolute(target, 100);
+    lift.move_absolute(target, 60);
 
     auto start = pros::millis();
     while (fabs(lift.get_position() - target) > 5 && pros::millis() - start < 3000) {

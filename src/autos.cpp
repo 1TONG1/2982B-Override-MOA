@@ -201,74 +201,82 @@ void threePinRight() {
 // SETUP
     chassis.setPose(0, 0, 0);
     lift_move(160);
+    delay(200);
     lift_move(15);
 
 // TOGGLE
+    chassis.arcade(80, 0); //backwards
+    delay(300);
+    chassis.arcade(0, 0); //stop
+    delay(200);
+    chassis.arcade(-70, 0); //forwards
+    delay(500);
     chassis.arcade(80, 0);
     delay(300);
     chassis.arcade(0, 0);
     delay(200);
-    // lift_move(15);
-    chassis.arcade(-127, 0);
-    delay(400);
-    chassis.arcade(80, 0);
-    delay(300);
+    chassis.arcade(-70, 0);
+    delay(500);
     chassis.arcade(0, 0);
     delay(200);
-    // chassis.arcade(-100, 0);
-    // delay(400);
-    // chassis.arcade(0, 0);
-    chassis.moveToPoint(0, -2, 750, {.forwards = false}, false);
-    back_reset(0, 0);
+    chassis.moveToPoint(0, 12, 750, {.maxSpeed = 50}, false);
+    chassis.waitUntilDone();
 
 // PIN #1
     // SCORING
-        chassis.moveToPoint(0, -48, 750);
         chassis.turnToHeading(90, 500);
-        chassis.moveToPoint(-16, -48, 750, {.forwards = false, .maxSpeed = 60}, false);
-        left_reset(0, 0);
-        lift_move(0);
+        chassis.waitUntilDone();
+        chassis.arcade(-60, 0);
+        delay(900);
+        chassis.arcade(0, 0);
+        delay(200);
+        lift_move(60);
+        delay(300);
+        lift_move(-10);
         delay(200);
         openClaw();
         delay(500);
 
 // PIN #2
     // GRABBING
-        chassis.moveToPoint(-6, -48, 750);
-        chassis.turnToPoint(-21, -24.5, 500, {.forwards = false}, false); // 21, -25
-        chassis.arcade(-127, 0);
+        chassis.arcade(30, 0);
         delay(300);
-        chassis.moveToPoint(-21, -24.5, 650, {.forwards = false, .maxSpeed = 40}, false);
+        chassis.arcade(0, 0);
+        delay(200);
+        //chassis.turnToPoint(-21, -24.5, 500, {.forwards = false}, false); // 21, -25
+        //chassis.arcade(-127, 0);
+        //delay(300);
+        //chassis.moveToPoint(-21, -24.5, 650, {.forwards = false, .maxSpeed = 40}, false);
         // delay(450);
-        closeClaw();
+        //closeClaw();
     // SCORING
-        chassis.turnToPoint(-24, -46, 750, {.forwards = false});
-        lift_move(140);
-        chassis.moveToPoint(-24, -46, 750, {.forwards = false, .maxSpeed = 60}, false);
+        //chassis.turnToPoint(-24, -46, 750, {.forwards = false});
+        //lift_move(140);
+        //chassis.moveToPoint(-24, -46, 750, {.forwards = false, .maxSpeed = 60}, false);
         // back_reset(0, 0);
-        lift_move(100);
-        delay(200);
-        openClaw();
-        delay(200);
+        //lift_move(100);
+        //delay(200);
+        //openClaw();
+        //delay(200);
 
 // PIN #3
     // GRABBING
-        chassis.moveToPoint(-24, -24, 750, {}, false);
-        lift_move(0);
-        chassis.turnToPoint(-41.5, -42.5, 500, {.forwards = false}, false);
-        chassis.arcade(-127, 0);
-        delay(300);
-        chassis.moveToPoint(-41.5, -42.5, 700, {.forwards = false, .maxSpeed = 40}, false);
+        //chassis.moveToPoint(-24, -24, 750, {}, false);
+        //lift_move(0);
+        //chassis.turnToPoint(-41.5, -42.5, 500, {.forwards = false}, false);
+        //chassis.arcade(-127, 0);
+        //delay(300);
+        //chassis.moveToPoint(-41.5, -42.5, 700, {.forwards = false, .maxSpeed = 40}, false);
         // delay(450);
-        closeClaw();
+        //closeClaw();
     // SCORING
-        chassis.turnToPoint(-28, -48, 750, {.forwards = false});
-        lift_move(220);
-        chassis.moveToPoint(-28, -48, 750, {.forwards = false, .maxSpeed = 60}, false);
-        lift_move(180);
-        delay(200);
-        openClaw();
-        delay(200);
+        //chassis.turnToPoint(-28, -48, 750, {.forwards = false});
+        //lift_move(220);
+        //chassis.moveToPoint(-28, -48, 750, {.forwards = false, .maxSpeed = 60}, false);
+        //lift_move(180);
+        //delay(200);
+        //openClaw();
+        //delay(200);
 }
 
 void fivePinBottom() {

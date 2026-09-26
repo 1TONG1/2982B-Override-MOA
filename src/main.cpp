@@ -75,26 +75,14 @@ void autonomous() {
     // vertical_flip.set_value(false);
     // lift_move(-20);
     // lift.tare_position_all();
-    chassis.setPose(0, 0, 0);
+    //chassis.setPose(0, 0, 0);
     // sawp();
     // threePinBottom();
-    // threePinRight();
+    threePinRight();
     // fivePinBottom();
     // fivePinRight();
     // skills();
-    chassis.moveToPoint(0, 24, 3000);
-    pros::delay(500);
-    chassis.turnToHeading(90, 3000);
-    pros::delay(500);
-    chassis.moveToPoint(24,24, 3000);
-    pros::delay(500);
-    chassis.turnToHeading(90, 3000);
-    pros::delay(500);
-    chassis.moveToPoint(24,0,3000);
-    pros::delay(500);
-    chassis.turnToHeading(90, 3000);
-    pros::delay(500);
-    chassis.moveToPoint(0,0, 3000);
+    
 
     
 
